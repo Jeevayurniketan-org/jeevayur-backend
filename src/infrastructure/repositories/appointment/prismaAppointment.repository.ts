@@ -19,16 +19,7 @@ export class PrismaAppointmentRepository implements IAppointmentRepository {
 
   async create(data: CreateAppointmentData): Promise<Appointment> {
     const record = await db.appointment.create({
-      data: {
-        type: data.type,
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        reason: data.reason,
-        format: data.format,
-        language: data.language,
-        status: 'PENDING',
-      },
+      data: AppointmentMapper.toPersistence({ ...data, status: 'PENDING' }),
     });
     return AppointmentMapper.toDomain(record);
   }

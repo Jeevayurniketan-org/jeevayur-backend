@@ -50,18 +50,7 @@ export class PrismaPatientRepository implements IPatientRepository {
   }
 
   async create(data: CreatePatientData): Promise<Patient> {
-    const record = await db.patient.create({
-      data: {
-        name: data.name,
-        email: data.email ?? null,
-        phone: data.phone ?? null,
-        gender: data.gender ?? null,
-        age: data.age ?? null,
-        condition: data.condition ?? null,
-        status: data.status ?? 'Consultation',
-        lastVisit: data.lastVisit ?? 'Today (New Request)',
-      },
-    });
+    const record = await db.patient.create({ data: PatientMapper.toPersistence(data) });
     return PatientMapper.toDomain(record);
   }
 

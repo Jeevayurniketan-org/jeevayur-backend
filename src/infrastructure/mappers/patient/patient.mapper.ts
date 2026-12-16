@@ -1,6 +1,7 @@
 import type { Patient as PrismaPatient } from '@prisma/client';
 import { Patient } from '../../../domain/entities/patient/patient.entity.js';
 import type { PatientResponseDto } from '../../../application/dtos/response/patient/patient.dto.js';
+import type { CreatePatientData } from '../../../domain/repositories/patient/patient.repository.js';
 
 export class PatientMapper {
   static toDomain(record: PrismaPatient): Patient {
@@ -42,6 +43,19 @@ export class PatientMapper {
       lastVisit: patient.lastVisit,
       source: isWebsite ? 'website' : 'doctor',
       createdAt: patient.createdAt.toISOString(),
+    };
+  }
+
+  static toPersistence(data: CreatePatientData) {
+    return {
+      name: data.name,
+      email: data.email ?? null,
+      phone: data.phone ?? null,
+      gender: data.gender ?? null,
+      age: data.age ?? null,
+      condition: data.condition ?? null,
+      status: data.status ?? 'Consultation',
+      lastVisit: data.lastVisit ?? 'Today (New Request)',
     };
   }
 }
