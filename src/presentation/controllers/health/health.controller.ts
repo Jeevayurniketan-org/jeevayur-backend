@@ -1,4 +1,4 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response } from 'express';
 import { BaseController } from '../../../shared/base/controller/baseController.js';
 import type { IUseCase } from '../../../shared/interfaces/use-cases/IUseCase.js';
 import type { HealthResponseDto } from '../../../application/dtos/response/health/system/health.dto.js';
@@ -8,13 +8,8 @@ export class HealthController extends BaseController {
     super();
   }
 
-  check = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const data = await this._checkHealthUseCase.execute();
-      this.sendSuccess(res, 'Health status check', data);
-    } catch (err) {
-      next(err);
-    }
+  check = async (_req: Request, res: Response): Promise<void> => {
+    const data = await this._checkHealthUseCase.execute();
+    this.sendSuccess(res, 'Health status check', data);
   };
 }
-
