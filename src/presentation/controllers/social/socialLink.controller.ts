@@ -44,11 +44,6 @@ export class SocialLinkController extends BaseController {
   ): Promise<void> => {
     try {
       const { links } = req.body;
-      if (!Array.isArray(links)) {
-        this.sendBadRequest(res, 'Payload must contain a "links" array.');
-        return;
-      }
-
       const updated = await this.bulkSaveUseCase.execute(links);
       this.sendSuccess(res, 'Social links updated successfully.', updated);
     } catch (error) {
@@ -64,11 +59,6 @@ export class SocialLinkController extends BaseController {
   ): Promise<void> => {
     try {
       const { platform, url, isVisible } = req.body;
-      if (!platform || !url) {
-        this.sendBadRequest(res, 'Both "platform" and "url" are required.');
-        return;
-      }
-
       const created = await this.createUseCase.execute(platform, url, isVisible !== false);
       this.sendCreated(res, 'Social link created successfully.', created);
     } catch (error) {
@@ -85,11 +75,6 @@ export class SocialLinkController extends BaseController {
     try {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
       const { platform, url, isVisible } = req.body;
-      if (!id || !platform || !url) {
-        this.sendBadRequest(res, '"id", "platform", and "url" are required.');
-        return;
-      }
-
       const updated = await this.updateUseCase.execute(id, platform, url, isVisible);
       this.sendSuccess(res, 'Social link updated successfully.', updated);
     } catch (error) {
@@ -105,11 +90,6 @@ export class SocialLinkController extends BaseController {
   ): Promise<void> => {
     try {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-      if (!id) {
-        this.sendBadRequest(res, 'Social link id is required.');
-        return;
-      }
-
       await this.deleteUseCase.execute(id);
       this.sendSuccess(res, 'Social link removed successfully.');
     } catch (error) {

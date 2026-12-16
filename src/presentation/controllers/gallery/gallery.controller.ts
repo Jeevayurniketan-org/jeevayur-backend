@@ -45,12 +45,7 @@ export class GalleryController extends BaseController {
         : typeof req.params.key === 'string'
         ? req.params.key
         : (req.params as any)[0];
-      if (!rawKey) {
-        this.sendBadRequest(res, 'Image key is required.');
-        return;
-      }
-
-      const key = decodeURIComponent(rawKey);
+      const key = decodeURIComponent(rawKey || '');
       const { stream, contentType, contentLength } = await this.b2Storage.getFile(key);
 
       res.setHeader('Content-Type', contentType);
@@ -82,11 +77,6 @@ export class GalleryController extends BaseController {
   public updateGalleryItem = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-      if (!id) {
-        this.sendBadRequest(res, 'Gallery item id is required.');
-        return;
-      }
-
       const updated = await this.updateGalleryItemUseCase.execute(id, req.body, req.file);
       this.sendSuccess(res, 'Gallery item updated successfully.', updated);
     } catch (error) {
@@ -98,11 +88,6 @@ export class GalleryController extends BaseController {
   public deleteGalleryItem = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-      if (!id) {
-        this.sendBadRequest(res, 'Gallery item id is required.');
-        return;
-      }
-
       await this.deleteGalleryItemUseCase.execute(id);
       this.sendSuccess(res, 'Gallery item deleted successfully.');
     } catch (error) {
