@@ -5,12 +5,13 @@ import { Logger } from '../logging/Logger.js';
 
 export function errorHandler(
   err: unknown,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction
 ): void {
   if (err instanceof ApplicationError) {
     const statusCode = mapKindToHttpStatus(err.kind);
+    Logger.warn(`[${req.method} ${req.originalUrl}] ${statusCode} - ${err.message}`);
     res.status(statusCode).json({
       success: false,
       message: err.message,
@@ -19,7 +20,7 @@ export function errorHandler(
     return;
   }
 
-  Logger.error('Unhandled Server Error', err);
+  Logger.error(`[${req.method} ${req.originalUrl}] Unhandled Server Error`, err);
   const rawMsg = err instanceof Error ? err.message : '';
   const isNetworkFailure =
     rawMsg.includes('fetch failed') ||
