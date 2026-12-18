@@ -6,7 +6,6 @@ const ALLOWED_IMAGE_MIMES = [
   'image/jpg',
   'image/png',
   'image/webp',
-  'image/svg+xml',
   'image/gif',
 ];
 
@@ -19,7 +18,7 @@ const upload = multer({
     if (ALLOWED_IMAGE_MIMES.includes(file.mimetype.toLowerCase())) {
       cb(null, true);
     } else {
-      cb(new Error('Invalid file type. Only JPEG, PNG, WEBP, GIF, and SVG images are accepted.'));
+      cb(new Error('Invalid file type. Only JPEG, PNG, WEBP, and GIF images are accepted.'));
     }
   },
 });

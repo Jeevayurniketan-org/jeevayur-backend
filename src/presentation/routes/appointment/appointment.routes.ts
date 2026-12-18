@@ -2,6 +2,7 @@ import { Router, type RequestHandler } from 'express';
 import { AppointmentController } from '../../controllers/appointment/appointment.controller.js';
 import validate from '../../../shared/middlewares/validate-request.js';
 import { APPOINTMENT_ROUTES } from '../../../shared/constants/index.js';
+import { roleMiddleware } from '../../../shared/middlewares/role.middleware.js';
 import {
   createAppointmentSchema,
   updateAppointmentStatusSchema,
@@ -16,15 +17,15 @@ export function buildAppointmentRoutes(deps: AppointmentRouteDependencies): Rout
   const router = Router();
   const { appointmentController, authMiddleware } = deps;
 
+  const protectMiddlewares: RequestHandler[] = [];
   if (authMiddleware) {
-    router.get(APPOINTMENT_ROUTES.LIST, authMiddleware, appointmentController.getAppointments);
-    router.post(APPOINTMENT_ROUTES.CREATE, validate(createAppointmentSchema), appointmentController.createAppointment);
-    router.patch(APPOINTMENT_ROUTES.UPDATE_STATUS, authMiddleware, validate(updateAppointmentStatusSchema), appointmentController.updateStatus);
-  } else {
-    router.get(APPOINTMENT_ROUTES.LIST, appointmentController.getAppointments);
-    router.post(APPOINTMENT_ROUTES.CREATE, validate(createAppointmentSchema), appointmentController.createAppointment);
-    router.patch(APPOINTMENT_ROUTES.UPDATE_STATUS, validate(updateAppointmentStatusSchema), appointmentController.updateStatus);
+    protectMiddlewares.push(authMiddleware);
+    protectMiddlewares.push(roleMiddleware('doctor', 'admin') as RequestHandler);
   }
+
+  router.get(APPOINTMENT_ROUTES.LIST, ...protectMiddlewares, appointmentController.getAppointments);
+  router.post(APPOINTMENT_ROUTES.CREATE, validate(createAppointmentSchema), appointmentController.createAppointment);
+  router.patch(APPOINTMENT_ROUTES.UPDATE_STATUS, ...protectMiddlewares, validate(updateAppointmentStatusSchema), appointmentController.updateStatus);
 
   return router;
 }
