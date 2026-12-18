@@ -33,7 +33,7 @@ export const YOGA_ROUTES = {
 
 export const GALLERY_ROUTES = {
   LIST: '/',
-  IMAGE: '/image/:key(*)',
+  IMAGE: '/images/*key',
   CREATE: '/',
   UPDATE: '/:id',
   DELETE: '/:id',
