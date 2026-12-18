@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import type { IYogaRepository } from '../../../domain/repositories/yoga/yoga.repository.js';
 import { YogaSession } from '../../../domain/entities/yoga/yogaSession.entity.js';
-import type { CreateYogaSessionDTO } from '../../dtos/yoga/yoga.dto.js';
+import type { CreateYogaSessionDTO } from '../../dtos/request/yoga/createYogaSession.dto.js';
 
 export class CreateYogaSessionUseCase {
   constructor(private readonly yogaRepository: IYogaRepository) {}
