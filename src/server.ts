@@ -60,8 +60,8 @@ export class Server {
     const appointmentRoutes = buildAppointmentRoutes({ appointmentController, authMiddleware });
     const patientRoutes = buildPatientRoutes({ patientController, authMiddleware });
     const treatmentRoutes = buildTreatmentRoutes(treatmentController);
-    const galleryRoutes = buildGalleryRoutes(galleryController);
-    const yogaRoutes = buildYogaRoutes(yogaController);
+    const galleryRoutes = buildGalleryRoutes(galleryController, authMiddleware);
+    const yogaRoutes = buildYogaRoutes(yogaController, authMiddleware);
 
     const app = createApp(this.config, {
       authRoutes,

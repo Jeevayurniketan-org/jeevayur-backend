@@ -1,6 +1,6 @@
 import type { IUseCase } from '../../../shared/interfaces/use-cases/IUseCase.js';
 import type { IGalleryRepository } from '../../../domain/repositories/gallery/gallery.repository.js';
-import type { TreatmentsResponseDto, TreatmentItemDto } from '../../dtos/treatment/treatment.dto.js';
+import type { TreatmentsResponseDto, TreatmentItemDto } from '../../dtos/response/treatment/treatment.dto.js';
 import { FAQS_DATA } from '../../../infrastructure/data/treatmentData.js';
 
 export interface GetTreatmentsInput {

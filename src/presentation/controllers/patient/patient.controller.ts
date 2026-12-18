@@ -4,6 +4,7 @@ import { BaseController } from '../../../shared/base/controller/baseController.j
 import { GetPatientsUseCase } from '../../../application/use-cases/patient/getPatients.useCase.js';
 import { CreatePatientUseCase } from '../../../application/use-cases/patient/createPatient.useCase.js';
 import { UpdatePatientStatusUseCase } from '../../../application/use-cases/patient/updatePatientStatus.useCase.js';
+import { PATIENT_MESSAGES } from '../../../shared/constants/messages.constants.js';
 
 @injectable()
 export class PatientController extends BaseController {
@@ -31,18 +32,18 @@ export class PatientController extends BaseController {
     };
 
     const response = await this.getPatientsUseCase.execute(query);
-    this.sendSuccess(res, 'Patients retrieved successfully.', response);
+    this.sendSuccess(res, PATIENT_MESSAGES.RETRIEVED, response);
   };
 
   public createPatient = async (req: Request, res: Response): Promise<void> => {
     const created = await this.createPatientUseCase!.execute(req.body);
-    this.sendCreated(res, 'Patient registered successfully.', { patient: created });
+    this.sendCreated(res, PATIENT_MESSAGES.CREATED, { patient: created });
   };
 
   public updatePatientStatus = async (req: Request, res: Response): Promise<void> => {
     const id = String(req.params.id);
     const { status } = req.body;
     const updated = await this.updatePatientStatusUseCase!.execute(id, status);
-    this.sendSuccess(res, 'Patient status updated successfully.', { patient: updated });
+    this.sendSuccess(res, PATIENT_MESSAGES.STATUS_UPDATED, { patient: updated });
   };
 }

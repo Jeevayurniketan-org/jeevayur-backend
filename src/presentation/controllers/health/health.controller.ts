@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { BaseController } from '../../../shared/base/controller/baseController.js';
 import type { IUseCase } from '../../../shared/interfaces/use-cases/IUseCase.js';
 import type { HealthResponseDto } from '../../../application/dtos/response/health/system/health.dto.js';
+import { HEALTH_MESSAGES } from '../../../shared/constants/messages.constants.js';
 
 export class HealthController extends BaseController {
   constructor(private readonly _checkHealthUseCase: IUseCase<void, HealthResponseDto>) {
@@ -10,6 +11,6 @@ export class HealthController extends BaseController {
 
   check = async (_req: Request, res: Response): Promise<void> => {
     const data = await this._checkHealthUseCase.execute();
-    this.sendSuccess(res, 'Health status check', data);
+    this.sendSuccess(res, HEALTH_MESSAGES.CHECK, data);
   };
 }

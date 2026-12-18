@@ -30,7 +30,7 @@ export function errorHandler(
 
   const clientMsg = isNetworkFailure
     ? 'Database or remote service connection failed. Please verify network access and retry.'
-    : err instanceof Error
+    : process.env.NODE_ENV !== 'production' && err instanceof Error
       ? err.message
       : 'An unexpected internal server error occurred';
 

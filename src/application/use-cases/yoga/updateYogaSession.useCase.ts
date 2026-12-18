@@ -1,6 +1,6 @@
 import type { IYogaRepository } from '../../../domain/repositories/yoga/yoga.repository.js';
 import { YogaSession } from '../../../domain/entities/yoga/yogaSession.entity.js';
-import type { UpdateYogaSessionDTO } from '../../dtos/yoga/yoga.dto.js';
+import type { UpdateYogaSessionDTO } from '../../dtos/request/yoga/updateYogaSession.dto.js';
 
 export class UpdateYogaSessionUseCase {
   constructor(private readonly yogaRepository: IYogaRepository) {}
