@@ -6,6 +6,7 @@ import { GetYogaSessionByIdUseCase } from '../../../application/use-cases/yoga/g
 import { CreateYogaSessionUseCase } from '../../../application/use-cases/yoga/createYogaSession.useCase.js';
 import { UpdateYogaSessionUseCase } from '../../../application/use-cases/yoga/updateYogaSession.useCase.js';
 import { DeleteYogaSessionUseCase } from '../../../application/use-cases/yoga/deleteYogaSession.useCase.js';
+import { YOGA_MESSAGES } from '../../../shared/constants/messages.constants.js';
 
 @injectable()
 export class YogaController extends BaseController {
@@ -26,7 +27,7 @@ export class YogaController extends BaseController {
     const search = typeof req.query.search === 'string' ? req.query.search.trim() : undefined;
 
     const sessions = await this.getYogaSessionsUseCase.execute({ day, format, level, search });
-    this.sendSuccess(res, 'Yoga sessions retrieved successfully.', sessions);
+    this.sendSuccess(res, YOGA_MESSAGES.RETRIEVED, sessions);
   };
 
   public getYogaSessionById = async (req: Request, res: Response): Promise<void> => {
@@ -36,23 +37,23 @@ export class YogaController extends BaseController {
       this.sendBadRequest(res, `Yoga session with ID ${id} not found.`);
       return;
     }
-    this.sendSuccess(res, 'Yoga session retrieved successfully.', session);
+    this.sendSuccess(res, YOGA_MESSAGES.SINGLE_RETRIEVED, session);
   };
 
   public createYogaSession = async (req: Request, res: Response): Promise<void> => {
     const created = await this.createYogaSessionUseCase.execute(req.body);
-    this.sendCreated(res, 'Yoga session scheduled successfully.', created);
+    this.sendCreated(res, YOGA_MESSAGES.CREATED, created);
   };
 
   public updateYogaSession = async (req: Request, res: Response): Promise<void> => {
     const id = req.params.id as string;
     const updated = await this.updateYogaSessionUseCase.execute(id, req.body);
-    this.sendSuccess(res, 'Yoga session updated successfully.', updated);
+    this.sendSuccess(res, YOGA_MESSAGES.UPDATED, updated);
   };
 
   public deleteYogaSession = async (req: Request, res: Response): Promise<void> => {
     const id = req.params.id as string;
     await this.deleteYogaSessionUseCase.execute(id);
-    this.sendSuccess(res, 'Yoga session deleted successfully.', { id });
+    this.sendSuccess(res, YOGA_MESSAGES.DELETED, { id });
   };
 }

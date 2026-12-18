@@ -4,6 +4,7 @@ import { BaseController } from '../../../shared/base/controller/baseController.j
 import { CreateAppointmentUseCase } from '../../../application/use-cases/appointment/createAppointment.useCase.js';
 import { GetAppointmentsUseCase } from '../../../application/use-cases/appointment/getAppointments.useCase.js';
 import { UpdateAppointmentStatusUseCase } from '../../../application/use-cases/appointment/updateAppointmentStatus.useCase.js';
+import { APPOINTMENT_MESSAGES } from '../../../shared/constants/messages.constants.js';
 
 @injectable()
 export class AppointmentController extends BaseController {
@@ -17,7 +18,7 @@ export class AppointmentController extends BaseController {
 
   public createAppointment = async (req: Request, res: Response): Promise<void> => {
     const response = await this.createAppointmentUseCase.execute(req.body);
-    this.sendCreated(res, 'Appointment booking confirmed successfully.', response);
+    this.sendCreated(res, APPOINTMENT_MESSAGES.CREATED, response);
   };
 
   public getAppointments = async (req: Request, res: Response): Promise<void> => {
@@ -32,13 +33,13 @@ export class AppointmentController extends BaseController {
       format: mode,
       search,
     });
-    this.sendSuccess(res, 'Appointments retrieved successfully.', response);
+    this.sendSuccess(res, APPOINTMENT_MESSAGES.RETRIEVED, response);
   };
 
   public updateStatus = async (req: Request, res: Response): Promise<void> => {
     const id = String(req.params.id);
     const { status, reason } = req.body;
     const response = await this.updateAppointmentStatusUseCase!.execute(id, status, reason);
-    this.sendSuccess(res, 'Appointment status updated successfully.', response);
+    this.sendSuccess(res, APPOINTMENT_MESSAGES.STATUS_UPDATED, response);
   };
 }
