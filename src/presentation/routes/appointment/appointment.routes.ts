@@ -16,13 +16,13 @@ export function buildAppointmentRoutes(deps: AppointmentRouteDependencies): Rout
   const router = Router();
   const { appointmentController, authMiddleware } = deps;
 
-  router.post(APPOINTMENT_ROUTES.CREATE, validate(createAppointmentSchema), appointmentController.createAppointment);
-
   if (authMiddleware) {
     router.get(APPOINTMENT_ROUTES.LIST, authMiddleware, appointmentController.getAppointments);
+    router.post(APPOINTMENT_ROUTES.CREATE, validate(createAppointmentSchema), appointmentController.createAppointment);
     router.patch(APPOINTMENT_ROUTES.UPDATE_STATUS, authMiddleware, validate(updateAppointmentStatusSchema), appointmentController.updateStatus);
   } else {
     router.get(APPOINTMENT_ROUTES.LIST, appointmentController.getAppointments);
+    router.post(APPOINTMENT_ROUTES.CREATE, validate(createAppointmentSchema), appointmentController.createAppointment);
     router.patch(APPOINTMENT_ROUTES.UPDATE_STATUS, validate(updateAppointmentStatusSchema), appointmentController.updateStatus);
   }
 

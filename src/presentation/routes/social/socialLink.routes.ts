@@ -20,8 +20,8 @@ export function buildSocialLinkRoutes(deps: SocialLinkRouteDependencies): Router
     protectMiddlewares.push(roleMiddleware('doctor', 'admin') as RequestHandler);
   }
 
-  router.put(SOCIAL_LINK_ROUTES.LIST, ...protectMiddlewares, socialLinkController.bulkSaveSocialLinks);
   router.post(SOCIAL_LINK_ROUTES.CREATE, ...protectMiddlewares, socialLinkController.createSocialLink);
+  router.put(SOCIAL_LINK_ROUTES.LIST, ...protectMiddlewares, socialLinkController.bulkSaveSocialLinks);
   router.put(SOCIAL_LINK_ROUTES.UPDATE, ...protectMiddlewares, socialLinkController.updateSocialLink);
   router.delete(SOCIAL_LINK_ROUTES.DELETE, ...protectMiddlewares, socialLinkController.deleteSocialLink);
 

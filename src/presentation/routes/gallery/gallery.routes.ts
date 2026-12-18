@@ -15,9 +15,9 @@ export function buildGalleryRoutes(galleryController: GalleryController): Router
   router.get(GALLERY_ROUTES.IMAGE, galleryController.getImage);
   router.get(GALLERY_ROUTES.LIST, validate(queryGallerySchema), galleryController.getGallery);
   router.post(GALLERY_ROUTES.CREATE, uploadImageMiddleware, validate(createGalleryItemSchema), galleryController.createGalleryItem);
+  router.post(GALLERY_ROUTES.RESET_DEFAULTS, galleryController.resetDefaults);
   router.put(GALLERY_ROUTES.UPDATE, uploadImageMiddleware, validate(updateGalleryItemSchema), galleryController.updateGalleryItem);
   router.delete(GALLERY_ROUTES.DELETE, galleryController.deleteGalleryItem);
-  router.post(GALLERY_ROUTES.RESET_DEFAULTS, galleryController.resetDefaults);
 
   return router;
 }
