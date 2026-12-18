@@ -37,7 +37,7 @@ export const GALLERY_ROUTES = {
   CREATE: '/',
   UPDATE: '/:id',
   DELETE: '/:id',
-  RESET_DEFAULTS: '/reset-defaults',
+  RESET_DEFAULTS: '/reset',
 } as const;
 
 export const SOCIAL_LINK_ROUTES = {
