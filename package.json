@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "prisma generate && tsc",
+    "postinstall": "prisma generate",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "db:sync": "cross-env DATABASE_URL=file:./dev.db prisma db push && prisma generate"
