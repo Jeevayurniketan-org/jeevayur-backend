@@ -12,15 +12,14 @@ import {
 
 export function buildGalleryRoutes(
   galleryController: GalleryController,
-  authMiddleware?: RequestHandler
+  authMiddleware: RequestHandler
 ): Router {
   const router = Router();
 
-  const protectMiddlewares: RequestHandler[] = [];
-  if (authMiddleware) {
-    protectMiddlewares.push(authMiddleware);
-    protectMiddlewares.push(roleMiddleware('doctor', 'admin') as RequestHandler);
-  }
+  const protectMiddlewares: RequestHandler[] = [
+    authMiddleware,
+    roleMiddleware('doctor', 'admin') as RequestHandler,
+  ];
 
   router.get(GALLERY_ROUTES.IMAGE, galleryController.getImage);
   router.get(GALLERY_ROUTES.LIST, validate(queryGallerySchema), galleryController.getGallery);

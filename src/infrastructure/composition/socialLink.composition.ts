@@ -16,7 +16,7 @@ export interface SocialLinkComposition {
   router: Router;
 }
 
-export function buildSocialLinkComposition(authMiddleware?: RequestHandler): SocialLinkComposition {
+export function buildSocialLinkComposition(authMiddleware: RequestHandler): SocialLinkComposition {
   const repository = new PrismaSocialLinkRepository();
   const getLinksUseCase = new GetSocialLinksUseCase(repository);
   const bulkSaveUseCase = new BulkSaveSocialLinksUseCase(repository);

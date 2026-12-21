@@ -6,10 +6,8 @@ import { DOCTOR_ROUTES } from '../../../shared/constants/index.js';
 export function buildDoctorRoutes(deps: DoctorRouteDependencies): Router {
   const router = Router();
 
-  if (deps.authMiddleware) {
-    router.use(deps.authMiddleware);
-    router.use(roleMiddleware('doctor', 'admin'));
-  }
+  router.use(deps.authMiddleware);
+  router.use(roleMiddleware('doctor', 'admin'));
 
   router.get(DOCTOR_ROUTES.DASHBOARD, deps.doctorController.getDashboard);
   return router;

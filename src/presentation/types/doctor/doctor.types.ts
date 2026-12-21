@@ -3,6 +3,6 @@ import type { DoctorController } from '../../controllers/doctor/doctor.controlle
 
 export interface DoctorRouteDependencies {
   doctorController: DoctorController;
-  authMiddleware?: RequestHandler;
+  authMiddleware: RequestHandler;
 }
 

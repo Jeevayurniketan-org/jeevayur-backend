@@ -5,7 +5,7 @@ import { SOCIAL_LINK_ROUTES } from '../../../shared/constants/index.js';
 
 export interface SocialLinkRouteDependencies {
   socialLinkController: SocialLinkController;
-  authMiddleware?: RequestHandler;
+  authMiddleware: RequestHandler;
 }
 
 export function buildSocialLinkRoutes(deps: SocialLinkRouteDependencies): Router {
@@ -14,11 +14,10 @@ export function buildSocialLinkRoutes(deps: SocialLinkRouteDependencies): Router
 
   router.get(SOCIAL_LINK_ROUTES.LIST, socialLinkController.getSocialLinks);
 
-  const protectMiddlewares: RequestHandler[] = [];
-  if (authMiddleware) {
-    protectMiddlewares.push(authMiddleware);
-    protectMiddlewares.push(roleMiddleware('doctor', 'admin') as RequestHandler);
-  }
+  const protectMiddlewares: RequestHandler[] = [
+    authMiddleware,
+    roleMiddleware('doctor', 'admin') as RequestHandler,
+  ];
 
   router.post(SOCIAL_LINK_ROUTES.CREATE, ...protectMiddlewares, socialLinkController.createSocialLink);
   router.put(SOCIAL_LINK_ROUTES.LIST, ...protectMiddlewares, socialLinkController.bulkSaveSocialLinks);

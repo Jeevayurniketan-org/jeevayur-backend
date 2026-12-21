@@ -19,17 +19,11 @@ export function buildAuthRoutes(deps: AuthRouteDependencies): Router {
   router.get('/verify-reset-token', deps.authController.verifyResetToken);
   router.post('/reset-password', validate(resetPasswordSchema), deps.authController.resetPassword);
 
-  if (deps.authMiddleware) {
-    router.get('/me', deps.authMiddleware, deps.authController.me);
-    router.put('/profile', deps.authMiddleware, validate(updateProfileSchema), deps.authController.updateProfile);
-    router.put('/me', deps.authMiddleware, validate(updateProfileSchema), deps.authController.updateProfile);
-    router.get('/sessions', deps.authMiddleware, deps.authController.getSessions);
-    router.delete('/sessions/:sessionId', deps.authMiddleware, deps.authController.revokeSession);
-  } else {
-    router.get('/me', deps.authController.me);
-    router.put('/profile', validate(updateProfileSchema), deps.authController.updateProfile);
-    router.put('/me', validate(updateProfileSchema), deps.authController.updateProfile);
-  }
+  router.get('/me', deps.authMiddleware, deps.authController.me);
+  router.put('/profile', deps.authMiddleware, validate(updateProfileSchema), deps.authController.updateProfile);
+  router.put('/me', deps.authMiddleware, validate(updateProfileSchema), deps.authController.updateProfile);
+  router.get('/sessions', deps.authMiddleware, deps.authController.getSessions);
+  router.delete('/sessions/:sessionId', deps.authMiddleware, deps.authController.revokeSession);
 
   return router;
 }

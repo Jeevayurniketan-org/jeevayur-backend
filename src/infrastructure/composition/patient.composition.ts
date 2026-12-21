@@ -12,7 +12,7 @@ export interface PatientComposition {
 }
 
 export function buildPatientComposition(
-  authMiddleware?: RequestHandler,
+  authMiddleware: RequestHandler,
   existingRepository?: PrismaPatientRepository
 ): PatientComposition {
   const repository = existingRepository ?? container.resolve<PrismaPatientRepository>(TOKENS.PatientRepository);

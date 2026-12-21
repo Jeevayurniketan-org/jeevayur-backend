@@ -9,7 +9,7 @@ export interface DoctorComposition {
   router: Router;
 }
 
-export function buildDoctorComposition(authMiddleware?: RequestHandler): DoctorComposition {
+export function buildDoctorComposition(authMiddleware: RequestHandler): DoctorComposition {
   const getDashboardUseCase = new GetDoctorDashboardUseCase();
   const doctorController = new DoctorController(getDashboardUseCase);
   const router = buildDoctorRoutes({

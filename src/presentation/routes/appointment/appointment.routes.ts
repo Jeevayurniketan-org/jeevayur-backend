@@ -10,18 +10,17 @@ import {
 
 export interface AppointmentRouteDependencies {
   appointmentController: AppointmentController;
-  authMiddleware?: RequestHandler;
+  authMiddleware: RequestHandler;
 }
 
 export function buildAppointmentRoutes(deps: AppointmentRouteDependencies): Router {
   const router = Router();
   const { appointmentController, authMiddleware } = deps;
 
-  const protectMiddlewares: RequestHandler[] = [];
-  if (authMiddleware) {
-    protectMiddlewares.push(authMiddleware);
-    protectMiddlewares.push(roleMiddleware('doctor', 'admin') as RequestHandler);
-  }
+  const protectMiddlewares: RequestHandler[] = [
+    authMiddleware,
+    roleMiddleware('doctor', 'admin') as RequestHandler,
+  ];
 
   router.get(APPOINTMENT_ROUTES.LIST, ...protectMiddlewares, appointmentController.getAppointments);
   router.post(APPOINTMENT_ROUTES.CREATE, validate(createAppointmentSchema), appointmentController.createAppointment);

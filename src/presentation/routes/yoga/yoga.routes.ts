@@ -11,15 +11,14 @@ import {
 
 export function buildYogaRoutes(
   yogaController: YogaController,
-  authMiddleware?: RequestHandler
+  authMiddleware: RequestHandler
 ): Router {
   const router = Router();
 
-  const protectMiddlewares: RequestHandler[] = [];
-  if (authMiddleware) {
-    protectMiddlewares.push(authMiddleware);
-    protectMiddlewares.push(roleMiddleware('doctor', 'admin') as RequestHandler);
-  }
+  const protectMiddlewares: RequestHandler[] = [
+    authMiddleware,
+    roleMiddleware('doctor', 'admin') as RequestHandler,
+  ];
 
   router.get(YOGA_ROUTES.LIST, validate(queryYogaSchema), yogaController.getYogaSessions);
   router.get(YOGA_ROUTES.GET_BY_ID, yogaController.getYogaSessionById);

@@ -17,8 +17,8 @@ export interface AppointmentComposition {
 }
 
 export function buildAppointmentComposition(
-  config?: EnvironmentConfig,
-  authMiddleware?: RequestHandler
+  config: EnvironmentConfig | undefined,
+  authMiddleware: RequestHandler
 ): AppointmentComposition {
   const repository = new PrismaAppointmentRepository();
   const patientRepository = new PrismaPatientRepository();
