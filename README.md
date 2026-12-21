@@ -48,8 +48,8 @@ Configure `.env` (or your hosting provider's environment variables):
 PORT=7000
 NODE_ENV=production
 
-CORS_ORIGIN=https://jeevayur-web.vercel.app
-FRONTEND_URL=https://jeevayur-web.vercel.app
+CORS_ORIGIN=https://your-frontend-domain.com
+FRONTEND_URL=https://your-frontend-domain.com
 
 DATABASE_URL=libsql://<your-turso-db>.turso.io
 TURSO_AUTH_TOKEN=<your-turso-token>
@@ -60,8 +60,8 @@ REFRESH_TOKEN_SECRET=<strong-secret>
 COOKIE_SECRET=<strong-secret>
 ACCESS_TOKEN_EXPIRES_IN=7d
 REFRESH_TOKEN_EXPIRES_IN=30d
-AUTH_COOKIE_NAME=jeeva_session
-REFRESH_COOKIE_NAME=jeeva_refresh
+AUTH_COOKIE_NAME=<session-cookie-name>
+REFRESH_COOKIE_NAME=<refresh-cookie-name>
 AUTH_COOKIE_HTTP_ONLY=true
 AUTH_COOKIE_SECURE=true
 AUTH_COOKIE_SAME_SITE=none
@@ -74,12 +74,12 @@ REFRESH_COOKIE_MAX_AGE=2592000000
 
 BREVO_API_KEY=<your-brevo-api-key>
 BREVO_SENDER_EMAIL=<sender-email>
-BREVO_SENDER_NAME="Jeevayurniketan Sanctuary"
+BREVO_SENDER_NAME="<your-sender-name>"
 CLINIC_EMAIL=<clinic-email>
-CLINIC_PHONE="+91 73567 02775"
+CLINIC_PHONE="<clinic-phone>"
 
-B2_ENDPOINT=https://s3.eu-central-003.backblazeb2.com
-B2_REGION=eu-central-003
+B2_ENDPOINT=https://s3.<your-region>.backblazeb2.com
+B2_REGION=<your-b2-region>
 B2_BUCKET_NAME=<your-bucket-name>
 B2_KEY_ID=<your-b2-key-id>
 B2_APPLICATION_KEY=<your-b2-application-key>
