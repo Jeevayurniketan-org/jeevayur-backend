@@ -67,53 +67,17 @@ npm run build
 
 ---
 
-## Environment Configuration
+## External Services & Configuration
 
-Configure the following environment variables in `.env` (for VPS) or your hosting provider's dashboard (do **not** commit `.env` to version control):
+Runtime configuration is supplied via environment variables managed on the host or deployment platform:
 
-```env
-PORT=7000
-NODE_ENV=production
-
-CORS_ORIGIN=<frontend-origin-url>
-FRONTEND_URL=<frontend-origin-url>
-
-DATABASE_URL=libsql://<database-host>
-TURSO_AUTH_TOKEN=<database-auth-token>
-
-AUTH_TOKEN_SECRET=<strong-random-secret>
-ACCESS_TOKEN_SECRET=<strong-random-secret>
-REFRESH_TOKEN_SECRET=<strong-random-secret>
-COOKIE_SECRET=<strong-random-secret>
-ACCESS_TOKEN_EXPIRES_IN=7d
-REFRESH_TOKEN_EXPIRES_IN=30d
-
-AUTH_COOKIE_NAME=<session-cookie-name>
-REFRESH_COOKIE_NAME=<refresh-cookie-name>
-AUTH_COOKIE_HTTP_ONLY=true
-AUTH_COOKIE_SECURE=true
-AUTH_COOKIE_SAME_SITE=none
-AUTH_COOKIE_PATH=/
-AUTH_COOKIE_DOMAIN=
-AUTH_COOKIE_SIGNED=false
-AUTH_COOKIE_SESSION_MAX_AGE=86400000
-AUTH_COOKIE_REMEMBER_ME_MAX_AGE=2592000000
-REFRESH_COOKIE_MAX_AGE=2592000000
-
-BREVO_API_KEY=<brevo-api-key>
-BREVO_SENDER_EMAIL=<verified-sender-email>
-BREVO_SENDER_NAME="<clinic-sender-name>"
-CLINIC_EMAIL=<clinic-contact-email>
-CLINIC_PHONE="<clinic-contact-phone>"
-
-B2_ENDPOINT=<b2-s3-endpoint-url>
-B2_REGION=<b2-region>
-B2_BUCKET_NAME=<b2-bucket-name>
-B2_KEY_ID=<b2-key-id>
-B2_APPLICATION_KEY=<b2-application-key>
-```
-
-> **Cross-Domain Cookie Note:** When the frontend and backend are hosted on different domains over HTTPS, `AUTH_COOKIE_SECURE=true` and `AUTH_COOKIE_SAME_SITE=none` are required.
+| Integration | Purpose |
+| :--- | :--- |
+| **Database (Turso / libSQL)** | Persistent storage for users, sessions, appointments, patients, yoga schedules, gallery items, and social links |
+| **Object Storage (Backblaze B2)** | S3-compatible storage for treatment and yoga gallery media |
+| **Transactional Email (Brevo)** | Appointment confirmation emails and password reset notifications |
+| **Authentication & Cookies** | JWT signing keys and HTTP-only cookie settings for Doctor Portal sessions |
+| **CORS & Origin** | Allowed frontend origin URL for browser requests |
 
 ---
 
