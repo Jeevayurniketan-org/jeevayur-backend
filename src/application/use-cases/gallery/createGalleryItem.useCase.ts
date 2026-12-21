@@ -15,7 +15,7 @@ export interface UploadFilePayload {
 }
 
 export class CreateGalleryItemUseCase {
-  private readonly maxFileSizeBytes = 2 * 1024 * 1024;
+  private readonly maxFileSizeBytes = 1 * 1024 * 1024;
 
   constructor(
     private readonly galleryRepository: IGalleryRepository,
@@ -34,7 +34,7 @@ export class CreateGalleryItemUseCase {
       if (file.size > this.maxFileSizeBytes || file.buffer.length > this.maxFileSizeBytes) {
         throw new ApplicationError(
           'FILE_TOO_LARGE',
-          'Image file must be less than 2MB',
+          'Image file must be less than 1MB',
           'VALIDATION'
         );
       }
@@ -50,7 +50,7 @@ export class CreateGalleryItemUseCase {
         if (parsed.buffer.length > this.maxFileSizeBytes) {
           throw new ApplicationError(
             'FILE_TOO_LARGE',
-            'Image file must be less than 2MB',
+            'Image file must be less than 1MB',
             'VALIDATION'
           );
         }

@@ -9,7 +9,7 @@ import { ApplicationError } from '../../../shared/errors/applicationError.js';
 import { extractImageKey, parseBase64Image } from '../../utils/imageUpload.helper.js';
 
 export class UpdateGalleryItemUseCase {
-  private readonly maxFileSizeBytes = 2 * 1024 * 1024;
+  private readonly maxFileSizeBytes = 1 * 1024 * 1024;
 
   constructor(
     private readonly galleryRepository: IGalleryRepository,
@@ -35,7 +35,7 @@ export class UpdateGalleryItemUseCase {
       if (file.size > this.maxFileSizeBytes || file.buffer.length > this.maxFileSizeBytes) {
         throw new ApplicationError(
           'FILE_TOO_LARGE',
-          'Image file must be less than 2MB',
+          'Image file must be less than 1MB',
           'VALIDATION'
         );
       }
@@ -55,7 +55,7 @@ export class UpdateGalleryItemUseCase {
         if (parsed.buffer.length > this.maxFileSizeBytes) {
           throw new ApplicationError(
             'FILE_TOO_LARGE',
-            'Image file must be less than 2MB',
+            'Image file must be less than 1MB',
             'VALIDATION'
           );
         }

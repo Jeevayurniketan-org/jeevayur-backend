@@ -12,7 +12,7 @@ const ALLOWED_IMAGE_MIMES = [
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 2 * 1024 * 1024,
+    fileSize: 1 * 1024 * 1024,
   },
   fileFilter: (_req, file, cb) => {
     if (ALLOWED_IMAGE_MIMES.includes(file.mimetype.toLowerCase())) {
@@ -29,7 +29,7 @@ export const uploadImageMiddleware: RequestHandler = (req, res, next) => {
       if (err.code === 'LIMIT_FILE_SIZE') {
         res.status(400).json({
           success: false,
-          message: 'Image file size must be less than 2MB',
+          message: 'Image file size must be less than 1MB',
         });
         return;
       }
