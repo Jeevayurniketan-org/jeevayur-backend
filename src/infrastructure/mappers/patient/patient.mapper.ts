@@ -21,10 +21,12 @@ export class PatientMapper {
   }
 
   static toDto(patient: Patient): PatientResponseDto {
+    const isDoctorAdded = Boolean(patient.lastVisit?.toLowerCase().includes('doctor'));
     const isWebsite =
-      (patient.lastVisit && /website|request/i.test(patient.lastVisit)) ||
-      (patient.condition && /\((offline|online|in-person|in-clinic|virtual)\)/i.test(patient.condition)) ||
-      (patient.id.length > 10 && !patient.lastVisit?.toLowerCase().includes('doctor'));
+      !isDoctorAdded &&
+      (Boolean(patient.lastVisit && /website|request/i.test(patient.lastVisit)) ||
+        Boolean(patient.condition && /\((offline|online|in-person|in-clinic|virtual)\)/i.test(patient.condition)) ||
+        patient.id.length > 10);
 
     const normalizedStatus =
       patient.status?.toLowerCase() === 'completed' || patient.status?.toLowerCase() === 'recovered'
